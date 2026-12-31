@@ -29,7 +29,7 @@ gh repo create nbsp-core-minimal --public --source=. --remote=origin --push
 > 2. **TOCTOU guard**: separates `check_action` and `execute_action` to expose dual-check double-spends (with an `unsafe_toctou=True` flag that deterministically reproduces the counterexample).
 > 3. **Conservative provenance tainting**: blocks "independent" grants if grantor shares any upstream origin label with an isolated subject, plus a non-bypassable `SafeStop` that needs no lease or budget.
 >
-> Repo: `<YOUR_GITHUB_URL>` (runs with `python3 -m unittest` and `python3 spec/bfs_model_check.py`, zero pip installs).
+> Repo: `https://github.com/65901658ok-hue/nbsp-core-minimal` (runs with `python3 -m unittest` and `python3 spec/bfs_model_check.py`, zero pip installs).
 >
 > **What I specifically want torn apart:**
 > - Does conservative set-union tainting inevitably collapse into "everything taints everything" in real multi-agent DAGs?
@@ -53,7 +53,7 @@ gh repo create nbsp-core-minimal --public --source=. --remote=origin --push
 >
 > 以前总爱写长篇规范文档，后来发现自己和 AI 互相审查纯属自嗨，干脆把废话全删掉，抽了最核心的 3 条不变量 + 紧急 SafeStop，写成一个零依赖的 Python 小内核 + 对抗测试 + TLA+ 规约（附纯 Python BFS 穷举器，没装 Java/TLC 也能 1 秒跑完）：
 >
-> `<YOUR_GITHUB_URL>`
+> `https://github.com/65901658ok-hue/nbsp-core-minimal`
 >
 > 特别想听大家拍砖的几个点：
 > - 保守的污点并集追踪，在真实复杂 DAG 里是不是很快就会全网污染？
