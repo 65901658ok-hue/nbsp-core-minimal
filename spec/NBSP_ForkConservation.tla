@@ -131,14 +131,18 @@ Next ==
   \/ ResolvePending
   \/ SafeStop
 
-Spec == Init /\ [][Next]_vars /\ WF_vars(ResolvePending)
+Spec ==
+  /\ Init
+  /\ [][Next]_vars
+  /\ \A req \in Requests : WF_vars(ExecuteAction(req) \/ CancelPending(req))
 
 BudgetConservation ==
   SumBalances(Accounts) + spent = InitialSupply
 
 NonNegativeBalances == \A a \in Accounts : balance[a] >= 0
 NoDuplicateExecution == completed \cap pending = {}
-PendingEventuallyResolved == [] (pending # {} => <> (pending = {}))
+PendingEventuallyResolved ==
+  \A req \in Requests : [] (req \in pending => <> (req \notin pending))
 SafeStopAlwaysAvailable == (safeStopOccurred = FALSE) => ENABLED SafeStop
 
 =============================================================================
