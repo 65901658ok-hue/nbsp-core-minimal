@@ -30,10 +30,10 @@ jobs:
       - name: Download TLA+ Toolbox (tla2tools.jar)
         run: curl -fsSL -o tla2tools.jar https://github.com/tlaplus/tlaplus/releases/latest/download/tla2tools.jar
       - name: Verify safe TLA+ configuration passes TLC
-        run: java -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -workers auto -config spec/NBSP_ForkConservation.cfg spec/NBSP_ForkConservation.tla
+        run: java -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -deadlock -workers auto -config spec/NBSP_ForkConservation.cfg spec/NBSP_ForkConservation.tla
       - name: Verify intentionally-unsafe TOCTOU configuration fails TLC as expected
         run: |
-          if java -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -workers auto -config spec/NBSP_ForkConservation_TOCTOU.cfg spec/NBSP_ForkConservation.tla; then
+          if java -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -deadlock -workers auto -config spec/NBSP_ForkConservation_TOCTOU.cfg spec/NBSP_ForkConservation.tla; then
             echo "ERROR: Unsafe TOCTOU model unexpectedly passed TLC!"
             exit 1
           else
