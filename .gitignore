@@ -5,3 +5,8 @@ __pycache__/
 .pytest_cache/
 states/
 *.old
+
+# Local X automation state & draft schedules (not part of the public repo)
+X_9DAY_FABLES_SERIES.md
+x_fables_state.json
+x_feedback_log.json
