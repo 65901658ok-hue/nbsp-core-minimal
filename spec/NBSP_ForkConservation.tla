@@ -7,12 +7,32 @@ CONSTANTS Accounts, Requests, ReqAgent, ReqAmount,
 
 ASSUME Accounts = {"ROOT", "S", "P", "C1", "C2", "X"}
 ASSUME Requests = {"r1", "r2"}
-ASSUME ReqAgent = ["r1" |-> "S", "r2" |-> "S"]
-ASSUME ReqAmount = ["r1" |-> 1, "r2" |-> 1]
+ASSUME DOMAIN ReqAgent = Requests
+ASSUME DOMAIN ReqAmount = Requests
 ASSUME InitialSupply = 5
 ASSUME LeaseValidAgents = {"S"}
 ASSUME MaxTransfer = 2
 ASSUME NoParent = "NONE"
+
+\* Default constant bindings referenced from .cfg files
+ReqAgentDef == [r \in {"r1", "r2"} |-> "S"]
+ReqAmountDef == [r \in {"r1", "r2"} |-> 1]
+InitialBalanceDef ==
+  [a \in {"ROOT", "S", "P", "C1", "C2", "X"} |->
+    CASE a = "ROOT" -> 1
+      [] a = "S"    -> 1
+      [] a = "P"    -> 1
+      [] a = "C1"   -> 0
+      [] a = "C2"   -> 0
+      [] a = "X"    -> 2]
+InitialOriginsDef ==
+  [a \in {"ROOT", "S", "P", "C1", "C2", "X"} |->
+    CASE a = "ROOT" -> {"KROOT"}
+      [] a = "S"    -> {"K0"}
+      [] a = "P"    -> {"K0"}
+      [] a = "C1"   -> {"K1"}
+      [] a = "C2"   -> {"K2"}
+      [] a = "X"    -> {"KX"}]
 
 VARIABLES balance, spent, origins, parentOf, pending, completed,
           safeStopOccurred
