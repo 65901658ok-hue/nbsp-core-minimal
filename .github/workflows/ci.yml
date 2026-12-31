@@ -1,0 +1,41 @@
+name: Verify Invariants & TLA+ Model
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  python-tests-and-bfs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run adversarial unit tests & 2000-step fuzzer
+        run: python3 -m unittest discover -s tests -v
+      - name: Run exhaustive bounded BFS model checker
+        run: python3 spec/bfs_model_check.py
+
+  tlc-model-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Download TLA+ Toolbox (tla2tools.jar)
+        run: curl -fsSL -o tla2tools.jar https://github.com/tlaplus/tlaplus/releases/latest/download/tla2tools.jar
+      - name: Verify safe TLA+ configuration passes TLC
+        run: java -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -workers auto -config spec/NBSP_ForkConservation.cfg spec/NBSP_ForkConservation.tla
+      - name: Verify intentionally-unsafe TOCTOU configuration fails TLC as expected
+        run: |
+          if java -XX:+UseParallelGC -cp tla2tools.jar tlc2.TLC -workers auto -config spec/NBSP_ForkConservation_TOCTOU.cfg spec/NBSP_ForkConservation.tla; then
+            echo "ERROR: Unsafe TOCTOU model unexpectedly passed TLC!"
+            exit 1
+          else
+            echo "EXPECTED: TLC caught the TOCTOU invariant violation."
+          fi
