@@ -1,5 +1,7 @@
 # nbsp-core-minimal
 
+[![Verify Invariants & TLA+ Model](https://github.com/65901658ok-hue/nbsp-core-minimal/actions/workflows/ci.yml/badge.svg)](https://github.com/65901658ok-hue/nbsp-core-minimal/actions/workflows/ci.yml)
+
 > **A tiny, zero-dependency accounting & provenance kernel for forkable autonomous AI agents — plus a TLA+ spec and bounded BFS model checker.**
 >
 > Built specifically to invite **external adversarial review** ("please try to break this").
