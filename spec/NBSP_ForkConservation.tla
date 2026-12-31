@@ -88,7 +88,7 @@ IssueIndependentGrant(grantor, recipient, amount) ==
 
 \* Check and consume are intentionally separate actions.
 CheckAction(req) ==
-  /\ req \in Requests \ pending \ completed
+  /\ req \in (Requests \ (pending \cup completed))
   /\ ReqAgent[req] \in LeaseValidAgents
   /\ balance[ReqAgent[req]] >= ReqAmount[req]
   /\ pending' = pending \cup {req}
